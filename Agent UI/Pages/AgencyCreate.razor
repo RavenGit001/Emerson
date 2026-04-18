@@ -1,0 +1,238 @@
+﻿@page "/agency/create"
+@using Agent_UI.Models
+@inject Agent_UI.Services.AgencyService AgencyService
+@inject HttpClient Http
+@inject NavigationManager Nav
+
+<h3 class="mb-4">Create Agency</h3>
+
+<EditForm Model="@agency" OnValidSubmit="CreateAgency">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <!-- BASIC INFO -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">Basic Info</div>
+        <div class="card-body row g-3">
+
+            <div class="col-md-6">
+                <label>Agency Name</label>
+                <InputText class="form-control" @bind-Value="agency.AgencyName" />
+            </div>
+
+            <div class="col-md-6">
+                <label>PLS Agency Number</label>
+                <InputText class="form-control" @bind-Value="agency.PlsAgencyNumber" />
+            </div>
+
+            <div class="col-md-6">
+                <label>HWID PLS</label>
+                <InputText class="form-control" @bind-Value="agency.HwidPls" />
+            </div>
+
+            <div class="col-md-6">
+                <label>Address</label>
+                <InputText class="form-control" @bind-Value="agency.Address" />
+            </div>
+
+        </div>
+    </div>
+
+    <!-- OPERATIONAL DATES -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-success text-white">Operational Dates</div>
+        <div class="card-body row g-3">
+
+            <div class="col-md-4">
+                <label>Start of Operations</label>
+                <InputDate class="form-control" @bind-Value="agency.StartOfOperations" />
+            </div>
+
+            <div class="col-md-4">
+                <label>RFTI Date</label>
+                <InputDate class="form-control" @bind-Value="agency.RftiDate" />
+            </div>
+
+            <div class="col-md-4">
+                <label>AA From</label>
+                <InputDate class="form-control" @bind-Value="agency.AaFrom" />
+            </div>
+
+            <div class="col-md-4">
+                <label>AA To</label>
+                <InputDate class="form-control" @bind-Value="agency.AaTo" />
+            </div>
+
+            <div class="col-md-4">
+                <label>AA Month</label>
+                <InputText class="form-control" @bind-Value="agency.AaMonth" />
+            </div>
+
+            <div class="col-md-4">
+                <label>Surety Bond From</label>
+                <InputDate class="form-control" @bind-Value="agency.SuretyBondFrom" />
+            </div>
+
+            <div class="col-md-4">
+                <label>Surety Bond To</label>
+                <InputDate class="form-control" @bind-Value="agency.SuretyBondTo" />
+            </div>
+
+            <div class="col-md-4">
+                <label>SB Month</label>
+                <InputText class="form-control" @bind-Value="agency.SbMonth" />
+            </div>
+
+            <div class="col-md-4">
+                <label>SB Policy Number</label>
+                <InputText class="form-control" @bind-Value="agency.SbPolicyNumber" />
+            </div>
+
+            <div class="col-md-4">
+                <label>OR Date</label>
+                <InputDate class="form-control" @bind-Value="agency.OrDate" />
+            </div>
+
+            <div class="col-md-4">
+                <label>OR Number</label>
+                <InputText class="form-control" @bind-Value="agency.OrNumber" />
+            </div>
+
+            <div class="col-md-4">
+                <label>AA Date Signed</label>
+                <InputDate class="form-control" @bind-Value="agency.AaDateSigned" />
+            </div>
+
+        </div>
+    </div>
+
+    <!-- STATUS INFO -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-info text-white">Status Info</div>
+        <div class="card-body row g-3">
+
+            <div class="col-md-4">
+                <label>Status</label>
+                <InputSelect class="form-control" @bind-Value="agency.Status">
+                    @foreach (var s in statuses)
+                    {
+                        <option value="@s">@s</option>
+                    }
+                </InputSelect>
+            </div>
+
+            <div class="col-md-4">
+                <label>Type</label>
+                <InputText class="form-control" @bind-Value="agency.Type" />
+            </div>
+
+            <div class="col-md-4">
+                <label>Municipality</label>
+                <InputText class="form-control" @bind-Value="agency.Municipality" />
+            </div>
+
+            <div class="col-md-4">
+                <label>TIN</label>
+                <InputText class="form-control" @bind-Value="agency.Tin" />
+            </div>
+
+            <div class="col-md-4">
+                <label>Contact No</label>
+                <InputText class="form-control" @bind-Value="agency.ContactNo" />
+            </div>
+
+            <div class="col-md-4">
+                <label>Civil Status</label>
+                <InputText class="form-control" @bind-Value="agency.CivilStatus" />
+            </div>
+
+            <div class="col-md-4">
+                <label>Occupation</label>
+                <InputText class="form-control" @bind-Value="agency.Occupation" />
+            </div>
+
+            <div class="col-md-4">
+                <label>Birthdate</label>
+                <InputDate class="form-control" @bind-Value="agency.Birthdate" />
+            </div>
+
+            <div class="col-md-4">
+                <label>Gender</label>
+                <InputText class="form-control" @bind-Value="agency.Gender" />
+            </div>
+
+            <div class="col-md-4">
+                <label>Zipcode</label>
+                <InputText class="form-control" @bind-Value="agency.Zipcode" />
+            </div>
+
+            <div class="col-md-4">
+                <label>Email</label>
+                <InputText class="form-control" @bind-Value="agency.Email" />
+            </div>
+
+            <div class="col-md-4">
+                <label>Middle Name</label>
+                <InputText class="form-control" @bind-Value="agency.MiddleName" />
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ADMIN FIELDS -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-secondary text-white">Admin Fields</div>
+        <div class="card-body row g-3">
+
+            <div class="col-md-6">
+                <label>Transfer Of Site History</label>
+                <InputText class="form-control" @bind-Value="agency.TransferOfSiteHistory" />
+            </div>
+
+            <div class="col-md-6">
+                <label>Transfer Of Ownership History</label>
+                <InputText class="form-control" @bind-Value="agency.TransferOfOwnershipHistory" />
+            </div>
+
+            <div class="col-md-6">
+                <label>Blocking / Unblocking</label>
+                <InputText class="form-control" @bind-Value="agency.BlockingUnblocking" />
+            </div>
+
+            <div class="col-md-6">
+                <label>Remarks</label>
+                <InputText class="form-control" @bind-Value="agency.Remarks" />
+            </div>
+
+            <div class="col-md-6">
+                <label>No</label>
+                <InputText class="form-control" @bind-Value="agency.No" />
+            </div>
+
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-success">Save</button>
+    <button type="button" class="btn btn-secondary ms-2" @onclick='() => Nav.NavigateTo("/agency")'>Cancel</button>
+
+</EditForm>
+
+@code {
+    private List<string> statuses = new()
+        {
+            "Active",
+            "Terminated",
+            "Terminated: Pull-out Endorsed",
+            "Terminated: Blocked"
+        };
+
+    private AgencyRequestDto agency = new();
+
+    private async Task CreateAgency()
+    {
+        var response = await Http.PostAsJsonAsync("api/agency", agency);
+
+        if (response.IsSuccessStatusCode)
+            Nav.NavigateTo("/agency");
+    }
+}

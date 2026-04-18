@@ -1,0 +1,273 @@
+﻿@page "/agency"
+@inject Agent_UI.Services.AgencyService AgencyService
+@inject NavigationManager NavigationManager
+@inject IJSRuntime JsRuntime
+@using Agent_UI.Models
+
+<h3 class="mb-3">Agency List</h3>
+
+<div class="mb-3">
+    <a class="btn btn-success" href="/agency/create">
+        + Create New Agency
+    </a>
+</div>
+
+<div class="row mb-3 g-2">
+    <div class="col-md-4">
+        <input type="text" class="form-control" placeholder="Search by name"
+               value="@searchText" @oninput="OnSearchChanged" />
+    </div>
+
+    <div class="col-md-3">
+        <select class="form-select" @onchange="OnStatusChanged">
+            <option value="">All Status</option>
+            @foreach (var s in statuses)
+            {
+                <option value="@s">@s</option>
+            }
+        </select>
+    </div>
+</div>
+
+<table class="table table-hover table-bordered align-middle">
+    <thead class="table-dark">
+        <tr>
+            <!-- BASIC INFO ONLY -->
+            <th>Agency Name</th>
+            <th>PLS Agency Number</th>
+            <th>HWID PLS</th>
+            <th>Address</th>
+            <th style="width:180px;">Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @if (agencies == null || agencies.Count == 0)
+        {
+            <tr>
+                <td colspan="5" class="text-center">Loading...</td>
+            </tr>
+        }
+        else
+        {
+            @foreach (var agency in agencies)
+            {
+                <!-- MAIN ROW (Basic Info Only) -->
+                <tr style="background-color:@GetStatusColor(agency.Status)!important;">
+                    <td>@agency.AgencyName</td>
+                    <td>@agency.PlsAgencyNumber</td>
+                    <td>@agency.HwidPls</td>
+                    <td>@agency.Address</td>
+
+                    <td>
+                        <button class="btn btn-sm btn-outline-info me-1"
+                                @onclick="() => ToggleDetailsAsync(agency)">
+                            Details
+                        </button>
+
+                        <a class="btn btn-sm btn-outline-primary me-1"
+                           href="@($"/agency/edit/{agency.Id}")">
+                            Edit
+                        </a>
+
+                        <button class="btn btn-sm btn-outline-danger"
+                                @onclick="() => DeleteAgency(agency.Id)">
+                            Delete
+                        </button>
+                    </td>
+                </tr>
+
+                <!-- EXPANDED ROW -->
+                @if (expandedAgencyId == agency.Id && expandedAgencyDetails != null)
+                {
+                    <tr class="table-light">
+                        <td colspan="5">
+                            <div class="row g-3">
+
+                                <!-- OPERATIONAL DATES -->
+                                <div class="col-md-4">
+                                    <div class="card shadow-sm h-100">
+                                        <div class="card-header bg-primary text-white">
+                                            Operational Dates
+                                        </div>
+                                        <div class="card-body small">
+                                            <p><strong>Start Of Operations:</strong> @(expandedAgencyDetails.StartOfOperations?.ToString("yyyy-MM-dd") ?? "-")</p>
+                                            <p><strong>RFTI Date:</strong> @(expandedAgencyDetails.RftiDate?.ToString("yyyy-MM-dd") ?? "-")</p>
+                                            <p><strong>AA From:</strong> @(expandedAgencyDetails.AaFrom?.ToString("yyyy-MM-dd") ?? "-")</p>
+                                            <p><strong>AA To:</strong> @(expandedAgencyDetails.AaTo?.ToString("yyyy-MM-dd") ?? "-")</p>
+                                            <p><strong>AA Month:</strong> @expandedAgencyDetails.AaMonth</p>
+                                            <hr />
+                                            <p><strong>Surety Bond From:</strong> @(expandedAgencyDetails.SuretyBondFrom?.ToString("yyyy-MM-dd") ?? "-")</p>
+                                            <p><strong>Surety Bond To:</strong> @(expandedAgencyDetails.SuretyBondTo?.ToString("yyyy-MM-dd") ?? "-")</p>
+                                            <p><strong>SB Month:</strong> @expandedAgencyDetails.SbMonth</p>
+                                            <p><strong>SB Policy Number:</strong> @expandedAgencyDetails.SbPolicyNumber</p>
+                                            <hr />
+                                            <p><strong>OR Date:</strong> @(expandedAgencyDetails.OrDate?.ToString("yyyy-MM-dd") ?? "-")</p>
+                                            <p><strong>OR Number:</strong> @expandedAgencyDetails.OrNumber</p>
+                                            <p><strong>AA Date Signed:</strong> @(expandedAgencyDetails.AaDateSigned?.ToString("yyyy-MM-dd") ?? "-")</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- STATUS INFO -->
+                                <div class="col-md-4">
+                                    <div class="card shadow-sm h-100">
+                                        <div class="card-header bg-success text-white">
+                                            Status Information
+                                        </div>
+                                        <div class="card-body small">
+                                            <p><strong>Status:</strong> @expandedAgencyDetails.Status</p>
+                                            <p><strong>Type:</strong> @expandedAgencyDetails.Type</p>
+                                            <p><strong>Municipality:</strong> @expandedAgencyDetails.Municipality</p>
+                                            <p><strong>TIN:</strong> @expandedAgencyDetails.Tin</p>
+                                            <p><strong>Contact No:</strong> @expandedAgencyDetails.ContactNo</p>
+                                            <p><strong>Civil Status:</strong> @expandedAgencyDetails.CivilStatus</p>
+                                            <p><strong>Occupation:</strong> @expandedAgencyDetails.Occupation</p>
+                                            <p><strong>Birthdate:</strong> @(expandedAgencyDetails.Birthdate?.ToString("yyyy-MM-dd") ?? "-")</p>
+                                            <p><strong>Gender:</strong> @expandedAgencyDetails.Gender</p>
+                                            <p><strong>Zipcode:</strong> @expandedAgencyDetails.Zipcode</p>
+                                            <p><strong>Email:</strong> @expandedAgencyDetails.Email</p>
+                                            <p><strong>Middle Name:</strong> @expandedAgencyDetails.MiddleName</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- ADMIN FIELDS -->
+                                <div class="col-md-4">
+                                    <div class="card shadow-sm h-100">
+                                        <div class="card-header bg-dark text-white">
+                                            Administrative Fields
+                                        </div>
+                                        <div class="card-body small">
+                                            <p><strong>Transfer Of Site History:</strong><br />@expandedAgencyDetails.TransferOfSiteHistory</p>
+                                            <p><strong>Transfer Of Ownership History:</strong><br />@expandedAgencyDetails.TransferOfOwnershipHistory</p>
+                                            <p><strong>Blocking / Unblocking:</strong><br />@expandedAgencyDetails.BlockingUnblocking</p>
+                                            <p><strong>Remarks:</strong><br />@expandedAgencyDetails.Remarks</p>
+                                            <p><strong>No:</strong> @expandedAgencyDetails.No</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+        }
+    </tbody>
+</table>
+
+<!-- PAGINATION -->
+<nav>
+    <ul class="pagination">
+        <li class="page-item @(pageNumber == 1 ? "disabled" : "")">
+            <a class="page-link" @onclick="() => GoToPage(pageNumber - 1)">Previous</a>
+        </li>
+
+        @for (int i = 1; i <= TotalPages; i++)
+        {
+            <li class="page-item @(pageNumber == i ? "active" : "")">
+                <a class="page-link" @onclick="() => GoToPage(i)">@i</a>
+            </li>
+        }
+
+        <li class="page-item @(pageNumber == TotalPages ? "disabled" : "")">
+            <a class="page-link" @onclick="() => GoToPage(pageNumber + 1)">Next</a>
+        </li>
+    </ul>
+</nav>
+
+@code {
+    private int? expandedAgencyId = null;
+    private AgencyResponseDto? expandedAgencyDetails = null;
+
+    private List<AgencyResponseDto> agencies = new();
+    private int pageNumber = 1;
+    private int pageSize = 10;
+    private int totalCount;
+
+    private string searchText = "";
+    private string selectedStatus = "";
+
+    private List<string> statuses = new() {
+        "Active",
+        "Terminated",
+        "Terminated: Pull-out Endorsed",
+        "Terminated: Blocked"
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadAgencies();
+    }
+
+    private async Task LoadAgencies()
+    {
+        var result = await AgencyService.GetAgenciesAsync(pageNumber, pageSize, searchText, selectedStatus);
+        agencies = result.Items;
+        totalCount = result.TotalCount;
+    }
+
+    private async Task OnSearchChanged(ChangeEventArgs e)
+    {
+        searchText = e.Value?.ToString() ?? "";
+        pageNumber = 1;
+        await LoadAgencies();
+    }
+
+    private async Task OnStatusChanged(ChangeEventArgs e)
+    {
+        selectedStatus = e.Value?.ToString() ?? "";
+        pageNumber = 1;
+        await LoadAgencies();
+    }
+
+    private async Task ToggleDetailsAsync(AgencyResponseDto agency)
+    {
+        if (expandedAgencyId == agency.Id)
+        {
+            expandedAgencyId = null;
+            expandedAgencyDetails = null;
+            return;
+        }
+
+        expandedAgencyId = agency.Id;
+        try
+        {
+            expandedAgencyDetails = await AgencyService.GetAgencyByIdAsync(agency.Id);
+        }
+        catch
+        {
+            expandedAgencyDetails = agency; // fallback
+        }
+    }
+
+    private async Task GoToPage(int newPage)
+    {
+        pageNumber = newPage;
+        await LoadAgencies();
+    }
+
+    private int TotalPages => (int)Math.Ceiling((double)totalCount / pageSize);
+
+    private async Task DeleteAgency(int id)
+    {
+        if (await JsRuntime.InvokeAsync<bool>("confirm", "Are you sure you want to delete this agency?"))
+        {
+            await AgencyService.DeleteAgencyAsync(id);
+            await LoadAgencies();
+        }
+    }
+
+    private string GetStatusColor(string status)
+    {
+        return status switch
+        {
+            "Active" => "#d4edda",                     // green
+            "Terminated" => "#f8f9fa",                 // gray
+            "Terminated: Pull-out Endorsed" => "#fff3cd", // orange
+            "Terminated: Blocked" => "#f8d7da",       // red
+            _ => "white"
+        };
+    }
+}

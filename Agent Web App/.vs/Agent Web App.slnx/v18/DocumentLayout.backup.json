@@ -1,0 +1,177 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Raven\\source\\repos\\Agent Web App\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{28F9F5D2-2A8B-DBED-00D7-6F435D6B5D29}|Agent Web App.csproj|c:\\users\\raven\\source\\repos\\agent web app\\controllers\\agencycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{28F9F5D2-2A8B-DBED-00D7-6F435D6B5D29}|Agent Web App.csproj|solutionrelative:controllers\\agencycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{28F9F5D2-2A8B-DBED-00D7-6F435D6B5D29}|Agent Web App.csproj|c:\\users\\raven\\source\\repos\\agent web app\\models\\pagedresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{28F9F5D2-2A8B-DBED-00D7-6F435D6B5D29}|Agent Web App.csproj|solutionrelative:models\\pagedresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{28F9F5D2-2A8B-DBED-00D7-6F435D6B5D29}|Agent Web App.csproj|c:\\users\\raven\\source\\repos\\agent web app\\models\\agency.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{28F9F5D2-2A8B-DBED-00D7-6F435D6B5D29}|Agent Web App.csproj|solutionrelative:models\\agency.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{28F9F5D2-2A8B-DBED-00D7-6F435D6B5D29}|Agent Web App.csproj|c:\\users\\raven\\source\\repos\\agent web app\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{28F9F5D2-2A8B-DBED-00D7-6F435D6B5D29}|Agent Web App.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{28F9F5D2-2A8B-DBED-00D7-6F435D6B5D29}|Agent Web App.csproj|c:\\users\\raven\\source\\repos\\agent web app\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{28F9F5D2-2A8B-DBED-00D7-6F435D6B5D29}|Agent Web App.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{28F9F5D2-2A8B-DBED-00D7-6F435D6B5D29}|Agent Web App.csproj|c:\\users\\raven\\source\\repos\\agent web app\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{28F9F5D2-2A8B-DBED-00D7-6F435D6B5D29}|Agent Web App.csproj|solutionrelative:properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{28F9F5D2-2A8B-DBED-00D7-6F435D6B5D29}|Agent Web App.csproj|c:\\users\\raven\\source\\repos\\agent web app\\responsedto\\agencyresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{28F9F5D2-2A8B-DBED-00D7-6F435D6B5D29}|Agent Web App.csproj|solutionrelative:responsedto\\agencyresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{28F9F5D2-2A8B-DBED-00D7-6F435D6B5D29}|Agent Web App.csproj|c:\\users\\raven\\source\\repos\\agent web app\\requestdto\\agencyrequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{28F9F5D2-2A8B-DBED-00D7-6F435D6B5D29}|Agent Web App.csproj|solutionrelative:requestdto\\agencyrequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{28F9F5D2-2A8B-DBED-00D7-6F435D6B5D29}|Agent Web App.csproj|c:\\users\\raven\\source\\repos\\agent web app\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{28F9F5D2-2A8B-DBED-00D7-6F435D6B5D29}|Agent Web App.csproj|solutionrelative:data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 7,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "PagedResult.cs",
+              "DocumentMoniker": "C:\\Users\\Raven\\source\\repos\\Agent Web App\\Models\\PagedResult.cs",
+              "RelativeDocumentMoniker": "Models\\PagedResult.cs",
+              "ToolTip": "C:\\Users\\Raven\\source\\repos\\Agent Web App\\Models\\PagedResult.cs",
+              "RelativeToolTip": "Models\\PagedResult.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-25T19:20:24.367Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\Raven\\source\\repos\\Agent Web App\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "C:\\Users\\Raven\\source\\repos\\Agent Web App\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-02-25T16:01:07.042Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "C:\\Users\\Raven\\source\\repos\\Agent Web App\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "Properties\\launchSettings.json",
+              "ToolTip": "C:\\Users\\Raven\\source\\repos\\Agent Web App\\Properties\\launchSettings.json",
+              "RelativeToolTip": "Properties\\launchSettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-02-25T16:00:51.989Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Raven\\source\\repos\\Agent Web App\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\Raven\\source\\repos\\Agent Web App\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-25T16:00:25.173Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AgencyController.cs",
+              "DocumentMoniker": "C:\\Users\\Raven\\source\\repos\\Agent Web App\\Controllers\\AgencyController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AgencyController.cs",
+              "ToolTip": "C:\\Users\\Raven\\source\\repos\\Agent Web App\\Controllers\\AgencyController.cs",
+              "RelativeToolTip": "Controllers\\AgencyController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEQAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-25T15:58:47.376Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Agency.cs",
+              "DocumentMoniker": "C:\\Users\\Raven\\source\\repos\\Agent Web App\\Models\\Agency.cs",
+              "RelativeDocumentMoniker": "Models\\Agency.cs",
+              "ToolTip": "C:\\Users\\Raven\\source\\repos\\Agent Web App\\Models\\Agency.cs",
+              "RelativeToolTip": "Models\\Agency.cs",
+              "ViewState": "AgIAABkAAAAAAAAAAAAxwDEAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-25T15:49:18.027Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AgencyResponseDto.cs",
+              "DocumentMoniker": "C:\\Users\\Raven\\source\\repos\\Agent Web App\\ResponseDto\\AgencyResponseDto.cs",
+              "RelativeDocumentMoniker": "ResponseDto\\AgencyResponseDto.cs",
+              "ToolTip": "C:\\Users\\Raven\\source\\repos\\Agent Web App\\ResponseDto\\AgencyResponseDto.cs",
+              "RelativeToolTip": "ResponseDto\\AgencyResponseDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-25T15:57:46.66Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "AgencyRequestDto.cs",
+              "DocumentMoniker": "C:\\Users\\Raven\\source\\repos\\Agent Web App\\RequestDto\\AgencyRequestDto.cs",
+              "RelativeDocumentMoniker": "RequestDto\\AgencyRequestDto.cs",
+              "ToolTip": "C:\\Users\\Raven\\source\\repos\\Agent Web App\\RequestDto\\AgencyRequestDto.cs",
+              "RelativeToolTip": "RequestDto\\AgencyRequestDto.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAYwCoAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-25T15:57:08.933Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "AppDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\Raven\\source\\repos\\Agent Web App\\Data\\AppDbContext.cs",
+              "RelativeDocumentMoniker": "Data\\AppDbContext.cs",
+              "ToolTip": "C:\\Users\\Raven\\source\\repos\\Agent Web App\\Data\\AppDbContext.cs",
+              "RelativeToolTip": "Data\\AppDbContext.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAQwBkAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-25T15:53:13.476Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+﻿/* This targets elements in Agencies.razor specifically */
+.status-active {
+    background-color: #d4edda !important; /* green */
+}
+
+.status-terminated {
+    background-color: #f8f9fa !important; /* gray */
+}
+
+.status-pullout {
+    background-color: #fff3cd !important; /* orange */
+}
+
+.status-blocked {
+    background-color: #f8d7da !important; /* red */
+}

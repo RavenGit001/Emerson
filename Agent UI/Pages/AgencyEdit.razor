@@ -1,0 +1,304 @@
+﻿@page "/agency/edit/{id:int}"
+@using Agent_UI.Models
+@using System.Net.Http.Json
+@inject HttpClient Http
+@inject NavigationManager Nav
+
+<h3 class="mb-4">Edit Agency</h3>
+
+@if (agencyRequestDto == null)
+{
+    <p>Loading...</p>
+}
+else
+{
+    <EditForm Model="@agencyRequestDto" OnSubmit="UpdateAgency">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+
+        <!-- BASIC INFO -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-primary text-white">Basic Info</div>
+            <div class="card-body row g-3">
+
+                <div class="col-md-6">
+                    <label>Agency Name</label>
+                    <InputText class="form-control" @bind-Value="agencyRequestDto.AgencyName" />
+                </div>
+
+                <div class="col-md-6">
+                    <label>PLS Agency Number</label>
+                    <InputText class="form-control" @bind-Value="agencyRequestDto.PlsAgencyNumber" />
+                </div>
+
+                <div class="col-md-6">
+                    <label>HWID PLS</label>
+                    <InputText class="form-control" @bind-Value="agencyRequestDto.HwidPls" />
+                </div>
+
+                <div class="col-md-6">
+                    <label>Address</label>
+                    <InputText class="form-control" @bind-Value="agencyRequestDto.Address" />
+                </div>
+
+            </div>
+        </div>
+
+        <!-- OPERATIONAL DATES -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-success text-white">Operational Dates</div>
+            <div class="card-body row g-3">
+
+                <div class="col-md-4">
+                    <label>Start of Operations</label>
+                    <InputDate class="form-control" @bind-Value="agencyRequestDto.StartOfOperations" />
+                </div>
+
+                <div class="col-md-4">
+                    <label>RFTI Date</label>
+                    <InputDate class="form-control" @bind-Value="agencyRequestDto.RftiDate" />
+                </div>
+
+                <div class="col-md-4">
+                    <label>AA From</label>
+                    <InputDate class="form-control" @bind-Value="agencyRequestDto.AaFrom" />
+                </div>
+
+                <div class="col-md-4">
+                    <label>AA To</label>
+                    <InputDate class="form-control" @bind-Value="agencyRequestDto.AaTo" />
+                </div>
+
+                <div class="col-md-4">
+                    <label>AA Month</label>
+                    <InputText class="form-control" @bind-Value="agencyRequestDto.AaMonth" />
+                </div>
+
+                <div class="col-md-4">
+                    <label>Surety Bond From</label>
+                    <InputDate class="form-control" @bind-Value="agencyRequestDto.SuretyBondFrom" />
+                </div>
+
+                <div class="col-md-4">
+                    <label>Surety Bond To</label>
+                    <InputDate class="form-control" @bind-Value="agencyRequestDto.SuretyBondTo" />
+                </div>
+
+                <div class="col-md-4">
+                    <label>SB Month</label>
+                    <InputText class="form-control" @bind-Value="agencyRequestDto.SbMonth" />
+                </div>
+
+                <div class="col-md-4">
+                    <label>SB Policy Number</label>
+                    <InputText class="form-control" @bind-Value="agencyRequestDto.SbPolicyNumber" />
+                </div>
+
+                <div class="col-md-4">
+                    <label>OR Date</label>
+                    <InputDate class="form-control" @bind-Value="agencyRequestDto.OrDate" />
+                </div>
+
+                <div class="col-md-4">
+                    <label>OR Number</label>
+                    <InputText class="form-control" @bind-Value="agencyRequestDto.OrNumber" />
+                </div>
+
+                <div class="col-md-4">
+                    <label>AA Date Signed</label>
+                    <InputDate class="form-control" @bind-Value="agencyRequestDto.AaDateSigned" />
+                </div>
+
+            </div>
+        </div>
+
+        <!-- STATUS INFO -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-info text-white">Status Info</div>
+            <div class="card-body row g-3">
+
+                <div class="col-md-4">
+                    <label>Status</label>
+                    <InputSelect class="form-control" @bind-Value="agencyRequestDto.Status">
+                        @foreach (var s in statuses)
+                        {
+                            <option value="@s">@s</option>
+                        }
+                    </InputSelect>
+                </div>
+
+                <div class="col-md-4">
+                    <label>Type</label>
+                    <InputText class="form-control" @bind-Value="agencyRequestDto.Type" />
+                </div>
+
+                <div class="col-md-4">
+                    <label>Municipality</label>
+                    <InputText class="form-control" @bind-Value="agencyRequestDto.Municipality" />
+                </div>
+
+                <div class="col-md-4">
+                    <label>TIN</label>
+                    <InputText class="form-control" @bind-Value="agencyRequestDto.Tin" />
+                </div>
+
+                <div class="col-md-4">
+                    <label>Contact No</label>
+                    <InputText class="form-control" @bind-Value="agencyRequestDto.ContactNo" />
+                </div>
+
+                <div class="col-md-4">
+                    <label>Civil Status</label>
+                    <InputText class="form-control" @bind-Value="agencyRequestDto.CivilStatus" />
+                </div>
+
+                <div class="col-md-4">
+                    <label>Occupation</label>
+                    <InputText class="form-control" @bind-Value="agencyRequestDto.Occupation" />
+                </div>
+
+                <div class="col-md-4">
+                    <label>Birthdate</label>
+                    <InputDate class="form-control" @bind-Value="agencyRequestDto.Birthdate" />
+                </div>
+
+                <div class="col-md-4">
+                    <label>Gender</label>
+                    <InputText class="form-control" @bind-Value="agencyRequestDto.Gender" />
+                </div>
+
+                <div class="col-md-4">
+                    <label>Zipcode</label>
+                    <InputText class="form-control" @bind-Value="agencyRequestDto.Zipcode" />
+                </div>
+
+                <div class="col-md-4">
+                    <label>Email</label>
+                    <InputText class="form-control" @bind-Value="agencyRequestDto.Email" />
+                </div>
+
+                <div class="col-md-4">
+                    <label>Middle Name</label>
+                    <InputText class="form-control" @bind-Value="agencyRequestDto.MiddleName" />
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ADMIN FIELDS -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-secondary text-white">Admin Fields</div>
+            <div class="card-body row g-3">
+
+                <div class="col-md-6">
+                    <label>Transfer Of Site History</label>
+                    <InputText class="form-control" @bind-Value="agencyRequestDto.TransferOfSiteHistory" />
+                </div>
+
+                <div class="col-md-6">
+                    <label>Transfer Of Ownership History</label>
+                    <InputText class="form-control" @bind-Value="agencyRequestDto.TransferOfOwnershipHistory" />
+                </div>
+
+                <div class="col-md-6">
+                    <label>Blocking / Unblocking</label>
+                    <InputText class="form-control" @bind-Value="agencyRequestDto.BlockingUnblocking" />
+                </div>
+
+                <div class="col-md-6">
+                    <label>Remarks</label>
+                    <InputText class="form-control" @bind-Value="agencyRequestDto.Remarks" />
+                </div>
+
+                <div class="col-md-6">
+                    <label>No</label>
+                    <InputText class="form-control" @bind-Value="agencyRequestDto.No" />
+                </div>
+
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Update</button>
+        <button type="button" class="btn btn-secondary ms-2"
+                @onclick=(GoBack) >
+            Cancel
+        </button>
+    </EditForm>
+}
+
+@code {
+    private List<string> statuses = new()
+        {
+            "Active",
+            "Terminated",
+            "Terminated: Pull-out Endorsed",
+            "Terminated: Blocked"
+        };
+
+    private void GoBack()
+    {
+        Nav.NavigateTo("/agency");
+    }
+    [Parameter] public int id { get; set; }
+
+    private AgencyRequestDto? agencyRequestDto;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        var response = await Http.GetFromJsonAsync<AgencyResponseDto>($"api/agency/{id}");
+
+        if (response != null)
+        {
+            // Map Response -> Request
+            agencyRequestDto = new AgencyRequestDto
+            {
+                AgencyName = response.AgencyName,
+                PlsAgencyNumber = response.PlsAgencyNumber,
+                HwidPls = response.HwidPls,
+                Address = response.Address,
+                StartOfOperations = response.StartOfOperations,
+                RftiDate = response.RftiDate,
+                AaFrom = response.AaFrom,
+                AaTo = response.AaTo,
+                AaMonth = response.AaMonth,
+                SuretyBondFrom = response.SuretyBondFrom,
+                SuretyBondTo = response.SuretyBondTo,
+                SbMonth = response.SbMonth,
+                SbPolicyNumber = response.SbPolicyNumber,
+                OrDate = response.OrDate,
+                OrNumber = response.OrNumber,
+                Status = response.Status,
+                Type = response.Type,
+                Municipality = response.Municipality,
+                Tin = response.Tin,
+                ContactNo = response.ContactNo,
+                CivilStatus = response.CivilStatus,
+                Occupation = response.Occupation,
+                Birthdate = response.Birthdate,
+                Gender = response.Gender,
+                Zipcode = response.Zipcode,
+                Email = response.Email,
+                MiddleName = response.MiddleName,
+                AaDateSigned = response.AaDateSigned,
+                TransferOfSiteHistory = response.TransferOfSiteHistory,
+                TransferOfOwnershipHistory = response.TransferOfOwnershipHistory,
+                BlockingUnblocking = response.BlockingUnblocking,
+                Remarks = response.Remarks,
+                No = response.No
+            };
+
+            if (string.IsNullOrEmpty(agencyRequestDto.Status))
+                agencyRequestDto.Status = "Active";
+        }
+    }
+
+    private async Task UpdateAgency()
+    {
+        if (agencyRequestDto == null)
+            return;
+        var response = await Http.PutAsJsonAsync($"api/agency/{id}", agencyRequestDto);
+
+        if (response.IsSuccessStatusCode)
+            Nav.NavigateTo("/agency", true);
+    }
+}
